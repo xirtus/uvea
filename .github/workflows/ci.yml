@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked -p foreplay-eyes
+      - name: The README's own commands
+        run: |
+          cargo run --release --locked -p foreplay-eyes --example eye_macro -- hazel.png hazel 600
+          cargo run --release --locked -p foreplay-eyes --example eye_bake -- eye hazel 512

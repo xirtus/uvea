@@ -1,0 +1,25 @@
+# Written by scripts/sync.sh.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.95"
+repository = "https://github.com/xirtus/Foreplay"
+homepage = "https://sexos.dev"
+
+[workspace.dependencies]
+bevy_math = { version = "0.20.1", default-features = false, features = ["std", "alloc"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "hdr", "tga", "bmp"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "warn"
+todo = "warn"
+

@@ -1,0 +1,6 @@
+Uvea
+====
+
+The code is under the MPL-2.0 (LICENSE). crates/foreplay-eyes is copied from
+Foreplay, https://github.com/xirtus/Foreplay, at the commit in .foreplay-commit.
+It contains no data from others.

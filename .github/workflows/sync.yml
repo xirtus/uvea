@@ -1,0 +1,33 @@
+name: Follow Foreplay
+# Uvea is edited in https://github.com/xirtus/Foreplay only. This brings what
+# changed there over, after the same tests have passed here.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: scripts/sync.sh
+      - id: changed
+        run: |
+          git add -A crates Cargo.toml Cargo.lock
+          git diff --cached --quiet || echo "yes=1" >> "$GITHUB_OUTPUT"
+      - if: steps.changed.outputs.yes
+        run: cargo test --release --locked -p foreplay-eyes
+      - if: steps.changed.outputs.yes
+        run: |
+          git config user.name "xirtus"
+          git config user.email "8495145+xirtus@users.noreply.github.com"
+          git add .foreplay-commit
+          git commit -m "Uvea as of Foreplay $(cut -c1-10 .foreplay-commit)"
+          git push origin HEAD:main
